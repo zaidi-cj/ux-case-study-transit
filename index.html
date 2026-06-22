@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetroPass UX Redesign Case Study | Portfolio</title>
+  <meta name="description" content="A comprehensive UX case study and accessibility audit detailing the redesign of MetroPass, a public transit ticketing mobile web app. Covers research, usability testing, WCAG 2.2 audit, and interactive prototypes.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        METRO<span>PASS</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#testing">Usability Testing</a></li>
+        <li><a href="#accessibility">WCAG Audit</a></li>
+        <li><a href="#prototype">Interactive Prototype</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="overview">
+    <div class="container">
+      <div class="badge">UX Case Study & WCAG Audit</div>
+      <h1>Redesigning MetroPass</h1>
+      <p class="lead">Optimizing a public transit ticketing app for cognitive clarity, motor accessibility, and WCAG 2.2 compliance through a 5-participant usability study and design system overhaul.</p>
+      
+      <div class="hero-meta">
+        <div class="meta-card">
+          <h4>My Role</h4>
+          <p>Lead UX Researcher, Accessibility Auditor, Frontend Engineer</p>
+        </div>
+        <div class="meta-card">
+          <h4>Timeline</h4>
+          <p>2 Weeks (Research to Prototype)</p>
+        </div>
+        <div class="meta-card">
+          <h4>Methods</h4>
+          <p>SUS Testing, Accessibility Auditing, Interactive Prototyping</p>
+        </div>
+        <div class="meta-card">
+          <h4>Tools</h4>
+          <p>Figma, HTML5, CSS Grid, Axe-Core, Screen Reader (NVDA)</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: User Research -->
+  <section id="research">
+    <div class="container">
+      <div class="section-header">
+        <h2>1. User Research & Insights</h2>
+        <p>Analyzing commuter behaviors and barriers to understand why physical and digital ticket sales drop during peak travel periods.</p>
+      </div>
+
+      <div class="personas-container">
+        <!-- Persona 1 -->
+        <div class="persona-card sarah">
+          <div class="persona-header">
+            <div class="persona-avatar">👩‍💼</div>
+            <div class="persona-title">
+              <h3>Sarah Lin</h3>
+              <p class="persona-tagline">"The Rushed Daily Commuter"</p>
+            </div>
+          </div>
+          <div class="persona-meta-grid">
+            <div class="persona-meta-item">
+              <span>Age</span>
+              <strong>28 Years</strong>
+            </div>
+            <div class="persona-meta-item">
+              <span>Tech Comfort</span>
+              <strong>High (Mobile-First)</strong>
+            </div>
+            <div class="persona-meta-item">
+              <span>Goal</span>
+              <strong>Buy ticket under 30 seconds</strong>
+            </div>
+            <div class="persona-meta-item">
+              <span>Barrier</span>
+              <strong>Confusing multi-step flow</strong>
+            </div>
+          </div>
+          <div class="persona-details">
+            <h4>Empathy Map Summary:</h4>
+            <ul>
+              <li><strong>Says:</strong> "Why do I have to create an account just to buy a single train fare?"</li>
+              <li><strong>Thinks:</strong> I hope my train doesn't leave while the page loads. The tickets list is endless.</li>
+              <li><strong>Does:</strong> Rushes past stations, taps multiple times to select single ride, becomes anxious under time pressure.</li>
+              <li><strong>Feels:</strong> Frustrated, stressed, annoyed by redundant form fields.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Persona 2 -->
+        <div class="persona-card arthur">
+          <div class="persona-header">
+            <div class="persona-avatar">👴</div>
+            <div class="persona-title">
+              <h3>Arthur Pendelton</h3>
+              <p class="persona-tagline">"The Accessibility-Reliant Traveler"</p>
+            </div>
+          </div>
+          <div class="persona-meta-grid">
+            <div class="persona-meta-item">
+              <span>Age</span>
+              <strong>67 Years</strong>
+            </div>
+            <div class="persona-meta-item">
+              <span>Tech Comfort</span>
+              <strong>Moderate (Relies on Zoom/Siri)</strong>
+            </div>
+            <div class="persona-meta-item">
+              <span>Goal</span>
+              <strong>Purchase ticket independently</strong>
+            </div>
+            <div class="persona-meta-item">
+              <span>Barrier</span>
+              <strong>Low text contrast, small targets</strong>
+            </div>
+          </div>
+          <div class="persona-details">
+            <h4>Empathy Map Summary:</h4>
+            <ul>
+              <li><strong>Says:</strong> "I need my reading glasses and a steady table to click these buttons."</li>
+              <li><strong>Thinks:</strong> Is this button selected or disabled? I can't tell the difference between the colors.</li>
+              <li><strong>Does:</strong> Zooms in on mobile screen, double-taps inputs, navigates slowly with tab or voice commands.</li>
+              <li><strong>Feels:</strong> Excluded, dependent on others, anxious about making errors.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Usability Testing -->
+  <section id="testing">
+    <div class="container">
+      <div class="section-header">
+        <h2>2. Usability Testing (5 Participants)</h2>
+        <p>A simulated moderation test evaluating the original ticket checkout flow against three core tasks.</p>
+      </div>
+
+      <!-- Test Metrics Stats -->
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value rose">40%</div>
+          <div class="stat-label">Task Completion Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value rose">39.8</div>
+          <div class="stat-label">Average SUS Score (Poor)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value cyan">4.9m</div>
+          <div class="stat-label">Avg. Time-on-Task (Ideal: &lt; 1m)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value emerald">100%</div>
+          <div class="stat-label">Identified Contrast Failures</div>
+        </div>
+      </div>
+
+      <!-- Interactive Participant Analysis -->
+      <div class="card" style="margin-bottom: 3rem;">
+        <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">Participant Observations & Quotes</h3>
+        <div style="display: grid; grid-template-columns: 250px 1fr; gap: 2rem;">
+          <!-- List of participants -->
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; border-right: 1px solid var(--border-color); padding-right: 1.5rem;">
+            <button class="btn-toggle active-before participant-card-trigger" data-participant="p1" style="padding: 0.75rem 1.25rem; font-size: 0.85rem; width: 100%; text-align: left; justify-content: flex-start;">P1: Daily Commuter</button>
+            <button class="btn-toggle participant-card-trigger" data-participant="p2" style="padding: 0.75rem 1.25rem; font-size: 0.85rem; width: 100%; text-align: left; justify-content: flex-start;">P2: Senior Traveler</button>
+            <button class="btn-toggle participant-card-trigger" data-participant="p3" style="padding: 0.75rem 1.25rem; font-size: 0.85rem; width: 100%; text-align: left; justify-content: flex-start;">P3: Tourist visitor</button>
+            <button class="btn-toggle participant-card-trigger" data-participant="p4" style="padding: 0.75rem 1.25rem; font-size: 0.85rem; width: 100%; text-align: left; justify-content: flex-start;">P4: Screen Reader User</button>
+            <button class="btn-toggle participant-card-trigger" data-participant="p5" style="padding: 0.75rem 1.25rem; font-size: 0.85rem; width: 100%; text-align: left; justify-content: flex-start;">P5: Regular Commuter</button>
+          </div>
+          <!-- Details display (updates with app.js) -->
+          <div id="participant-details-panel" style="display: flex; flex-direction: column; gap: 1rem; justify-content: center;">
+            <h4 id="part-details-name" style="font-size: 1.35rem; color: var(--accent-cyan);">Participant 1 (Commuter, 28)</h4>
+            <div style="display: flex; gap: 2rem;">
+              <span id="part-details-sus" style="font-weight: 700; color: #fff;">SUS Score: 42/100</span>
+              <span style="color: var(--text-muted);">|</span>
+              <span id="part-details-time" style="color: var(--text-secondary);">4.2 mins</span>
+              <span style="color: var(--text-muted);">|</span>
+              <span id="part-details-status" style="color: var(--accent-rose); font-weight: 500;">Completed with high frustration</span>
+            </div>
+            <p id="part-details-quote" style="font-style: italic; font-size: 1.05rem; color: var(--text-primary); margin: 0.5rem 0;">"The interface kept hiding options behind tiny menus. I almost missed my train because the ticket verification timed out without telling me what was wrong."</p>
+            
+            <div style="margin-top: 1rem;">
+              <h5 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;">Task completion details:</h5>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+                <div id="task-ind-1"><span class="participant-dot success"></span> Success</div>
+                <div id="task-ind-2"><span class="participant-dot fail"></span> Failed / Frustrated</div>
+                <div id="task-ind-3"><span class="participant-dot fail"></span> Failed / Frustrated</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Usability Test Rainbow Sheet -->
+      <h3 style="margin-bottom: 1rem;">Rainbow Sheet Analysis</h3>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Synthesizing visual and cognitive friction points encountered during testing by each participant.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Usability Issue Identified</th>
+              <th>WCAG Violation</th>
+              <th>P1</th>
+              <th>P2</th>
+              <th>P3</th>
+              <th>P4</th>
+              <th>P5</th>
+              <th>Impact Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ticket options lack clear contrast and pricing descriptions</td>
+              <td>1.4.3 Contrast (AA)</td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot success"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot success"></span></td>
+              <td><strong style="color: var(--accent-rose);">High</strong></td>
+            </tr>
+            <tr>
+              <td>Checkout buttons are too small to tap on mobile screens</td>
+              <td>2.5.5 Target Size (AAA)</td>
+              <td><span class="participant-dot success"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot success"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><strong style="color: var(--accent-rose);">High</strong></td>
+            </tr>
+            <tr>
+              <td>Keyboard navigation bypasses the primary checkout trigger</td>
+              <td>2.1.1 Keyboard (A)</td>
+              <td><span class="participant-dot success"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot success"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot success"></span></td>
+              <td><strong style="color: var(--accent-rose);">Critical</strong></td>
+            </tr>
+            <tr>
+              <td>Error messages give generic codes (e.g., "Error 403x") with no remediation instructions</td>
+              <td>3.3.1 Error ID (A)</td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot fail"></span></td>
+              <td><span class="participant-dot success"></span></td>
+              <td><strong style="color: var(--accent-rose);">High</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: WCAG Accessibility Audit -->
+  <section id="accessibility">
+    <div class="container">
+      <div class="section-header">
+        <h2>3. WCAG 2.2 Accessibility (A11y) Audit</h2>
+        <p>A technical audit exposing severe accessibility defects in the original app and detail of code remediation.</p>
+      </div>
+
+      <div class="a11y-grid">
+        <!-- Audit Item 1 -->
+        <div class="audit-issue">
+          <div class="audit-header">
+            <span class="audit-badge fail">Failure (WCAG 1.4.3)</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Contrast Minimum (AA)</span>
+          </div>
+          <div class="audit-body">
+            <h3 class="audit-title">Low Color Contrast on Ticket Selection Text</h3>
+            <p class="audit-desc">The original ticket details used light slate text <code>#475569</code> on a dark slate background <code>#1E293B</code>, producing a contrast ratio of <strong>1.8:1</strong>, failing the minimum requirement of 4.5:1 for standard text.</p>
+            <div class="compare-block">
+              <div class="compare-col">
+                <h5>Before (Failed)</h5>
+                <pre class="compare-code" style="color: var(--accent-rose); border-left: 2px solid var(--accent-rose);">color: #475569;
+background: #1e293b;</pre>
+              </div>
+              <div class="compare-col">
+                <h5>After (Passed - 6.8:1)</h5>
+                <pre class="compare-code" style="color: var(--accent-emerald); border-left: 2px solid var(--accent-emerald);">color: #f8fafc;
+background: #10b9811a;</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Item 2 -->
+        <div class="audit-issue">
+          <div class="audit-header">
+            <span class="audit-badge fail">Failure (WCAG 2.1.1)</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Keyboard Accessibility (A)</span>
+          </div>
+          <div class="audit-body">
+            <h3 class="audit-title">Non-Interactive Division Elements as Buttons</h3>
+            <p class="audit-desc">The purchase button was built using a styled <code>&lt;div&gt;</code> without an <code>aria-role="button"</code> or a <code>tabindex="0"</code>. Users navigating via keyboard/screen readers were completely locked out.</p>
+            <div class="compare-block">
+              <div class="compare-col">
+                <h5>Before (Failed)</h5>
+                <pre class="compare-code" style="color: var(--accent-rose); border-left: 2px solid var(--accent-rose);">&lt;div class="btn" onclick="submit()"&gt;
+  Buy Ticket
+&lt;/div&gt;</pre>
+              </div>
+              <div class="compare-col">
+                <h5>After (Passed)</h5>
+                <pre class="compare-code" style="color: var(--accent-emerald); border-left: 2px solid var(--accent-emerald);">&lt;button type="button" class="btn"&gt;
+  Buy Ticket
+&lt;/button&gt;</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Item 3 -->
+        <div class="audit-issue">
+          <div class="audit-header">
+            <span class="audit-badge fail">Failure (WCAG 2.4.7)</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Focus Visible (AA)</span>
+          </div>
+          <div class="audit-body">
+            <h3 class="audit-title">Hidden Focus Outlines</h3>
+            <p class="audit-desc">The original stylesheet contained an aggressive global reset that hid focus rings (<code>outline: none</code>), preventing keyboard users from tracking which ticket option was selected.</p>
+            <div class="compare-block">
+              <div class="compare-col">
+                <h5>Before (Failed)</h5>
+                <pre class="compare-code" style="color: var(--accent-rose); border-left: 2px solid var(--accent-rose);">*:focus {
+  outline: none;
+}</pre>
+              </div>
+              <div class="compare-col">
+                <h5>After (Passed)</h5>
+                <pre class="compare-code" style="color: var(--accent-emerald); border-left: 2px solid var(--accent-emerald);">button:focus-visible {
+  outline: 3px solid #00f0ff;
+  outline-offset: 2px;
+}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Item 4 -->
+        <div class="audit-issue">
+          <div class="audit-header">
+            <span class="audit-badge fail">Failure (WCAG 3.3.1)</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Error Identification (A)</span>
+          </div>
+          <div class="audit-body">
+            <h3 class="audit-title">Cryptic and Unhelpful Input Error Validation</h3>
+            <p class="audit-desc">If the email input was empty or incorrect, the app displayed a generic "Field required" message that didn't specify what was missing and wasn't coupled to the inputs via ARIA attributes.</p>
+            <div class="compare-block">
+              <div class="compare-col">
+                <h5>Before (Failed)</h5>
+                <pre class="compare-code" style="color: var(--accent-rose); border-left: 2px solid var(--accent-rose);">&lt;input id="email"&gt;
+&lt;span&gt;Field required&lt;/span&gt;</pre>
+              </div>
+              <div class="compare-col">
+                <h5>After (Passed)</h5>
+                <pre class="compare-code" style="color: var(--accent-emerald); border-left: 2px solid var(--accent-emerald);">&lt;input id="email" aria-invalid="true" aria-describedby="email-err"&gt;
+&lt;span id="email-err" role="alert"&gt;
+  Please enter a valid email...
+&lt;/span&gt;</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Interactive Prototype Simulator -->
+  <section id="prototype" class="prototype-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>4. Before vs. After Interactive Prototype</h2>
+        <p>Directly experience the usability flaws and the accessible design solution within our side-by-side simulator.</p>
+      </div>
+
+      <div class="proto-wrapper">
+        <div class="proto-controls">
+          <button id="btn-show-before" class="btn-toggle active-before">
+            <span class="participant-dot fail"></span> Original Design (Bad UX / Inaccessible)
+          </button>
+          <button id="btn-show-after" class="btn-toggle">
+            <span class="participant-dot success"></span> Redesigned App (Accessible / Compliant)
+          </button>
+        </div>
+
+        <div class="simulator-layout">
+          <!-- PHONE SIMULATOR SHELL -->
+          <div class="device-frame">
+            <div class="device-camera"></div>
+            
+            <!-- BEFORE APP SIMULATOR -->
+            <div id="sim-before" class="sim-app-body before-app">
+              <div class="sim-app-header">
+                <h4>MetroPass Ticket Checkout</h4>
+              </div>
+              
+              <div class="confusing-options">
+                <label style="font-size: 0.75rem; color: #475569;">Select Ticket Scheme</label>
+                <button class="confusing-option-btn" data-ticket="ride-1">Single Ride (Fare zone A - offpeak restriction, base tier...)</button>
+                <button class="confusing-option-btn" data-ticket="ride-daily">Day pass (Valid on select lines in local zones...)</button>
+                <button class="confusing-option-btn" data-ticket="ride-weekly">Multi-trip pass (Subscription required, 7-days limit...)</button>
+              </div>
+
+              <div class="bad-input-group">
+                <label>Enter Contact details</label>
+                <input type="text" id="before-email-input" class="bad-input" placeholder="Value...">
+              </div>
+
+              <div id="before-feedback" class="sim-feedback"></div>
+
+              <button type="button" id="before-submit-btn" class="tiny-checkout-btn">Checkout</button>
+            </div>
+
+            <!-- AFTER APP SIMULATOR -->
+            <div id="sim-after" class="sim-app-body after-app" style="display: none;">
+              <!-- Progress Steps -->
+              <div class="progress-steps">
+                <div class="progress-step-item active">1</div>
+                <div class="progress-step-item">2</div>
+                <div class="progress-step-item">3</div>
+              </div>
+              
+              <!-- Screen 1: Select Ticket -->
+              <div id="after-screen-select" class="ticket-card-group" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="sim-app-header" style="padding-top: 0; border: none;">
+                  <h4 style="font-size: 1.15rem; color: #fff;">Choose Ticket</h4>
+                  <p style="font-size: 0.75rem; color: var(--text-secondary);">Tap a ticket to proceed</p>
+                </div>
+                
+                <div class="ticket-card" data-ticket="ride-1">
+                  <div class="ticket-info">
+                    <h5>Single Trip Ticket</h5>
+                    <p>Good for 1 ride. Free 2-hour transfers.</p>
+                  </div>
+                  <div class="ticket-price">$2.75</div>
+                </div>
+
+                <div class="ticket-card" data-ticket="ride-daily">
+                  <div class="ticket-info">
+                    <h5>1-Day Pass</h5>
+                    <p>Unlimited rides for 24 hours.</p>
+                  </div>
+                  <div class="ticket-price">$9.00</div>
+                </div>
+
+                <div class="ticket-card" data-ticket="ride-weekly">
+                  <div class="ticket-info">
+                    <h5>7-Day Pass</h5>
+                    <p>Unlimited rides for 7 consecutive days.</p>
+                  </div>
+                  <div class="ticket-price">$33.00</div>
+                </div>
+              </div>
+
+              <!-- Screen 2: Details & Checkout -->
+              <div id="after-screen-details" style="display: none; flex-direction: column; gap: 1.25rem; flex: 1;">
+                <button type="button" id="sim-back-to-1" style="background: none; border: none; color: var(--accent-emerald); font-size: 0.85rem; cursor: pointer; text-align: left; padding: 0.5rem 0; width: fit-content; display: flex; align-items: center; gap: 0.25rem;">
+                  ← Back to Tickets
+                </button>
+                <div class="good-input-group">
+                  <label for="after-email-input">Delivery Email Address</label>
+                  <input type="email" id="after-email-input" class="good-input" placeholder="e.g. rider@transit.com" required>
+                  <span id="after-error-msg" class="sim-feedback" style="margin-top: 0.25rem; font-size: 0.75rem;"></span>
+                </div>
+                <button type="button" id="after-submit-btn" class="large-checkout-btn">Complete Purchase</button>
+              </div>
+
+              <!-- Screen 3: Success Screen -->
+              <div id="after-screen-success" style="display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.5rem; flex: 1; padding: 1rem;">
+                <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); border: 2px solid var(--accent-emerald); display: flex; align-items: center; justify-content: center; color: var(--accent-emerald); font-size: 1.75rem; font-weight: bold; box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);">
+                  ✓
+                </div>
+                <div>
+                  <h4 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.5rem;">Purchase Complete!</h4>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary);">Ticket has been emailed to <br><strong id="conf-email" style="color: #fff;"></strong></p>
+                </div>
+                
+                <!-- Simulated Ticket Barcode mockup -->
+                <div style="background: #fff; padding: 1rem; border-radius: 8px; width: 100%; max-width: 200px; display: flex; flex-direction: column; gap: 0.5rem; align-items: center;">
+                  <div style="font-family: 'Courier New', Courier, monospace; letter-spacing: 0.3rem; color: #000; font-size: 1.2rem; font-weight: bold; border-bottom: 2px dashed #ccc; width: 100%; text-align: center; padding-bottom: 0.5rem;">|||| | ||| ||</div>
+                  <div style="font-size: 0.65rem; color: #666;">FA1-08942-89C</div>
+                </div>
+
+                <button type="button" id="sim-reset" class="large-checkout-btn" style="background: rgba(255, 255, 255, 0.08); color: #fff; width: 100%; min-height: 44px; padding: 0.6rem; font-size: 0.9rem;">Reset Demo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROTOTYPE EXPLANATIONS COLUMN -->
+          <div id="expl-before" class="proto-explanation before-expl">
+            <h3>Original UX Pain Points</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Why 60% of test participants abandoned their purchase midway:</p>
+            <ul>
+              <li><strong>Indistinguishable Choices</strong>: Option buttons contain too much text with tiny font sizes, making comparison and reading stressful.</li>
+              <li><strong>Low Color Contrast</strong>: Low contrast between texts and backgrounds makes the interface hard to read under direct sunlight or for visually impaired users.</li>
+              <li><strong>Small Touch Targets</strong>: The checkout button is only 26px high, failing the standard mobile physical touch target recommendation of at least 48px.</li>
+              <li><strong>Vague System Feedback</strong>: Empty details result in general system errors, leaving users confused about how to correct their input.</li>
+            </ul>
+          </div>
+
+          <div id="expl-after" class="proto-explanation after-expl" style="display: none;">
+            <h3>Redesign Key Improvements</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">How the new design establishes a friction-free, compliant purchase experience:</p>
+            <ul>
+              <li><strong>Progress Indicators</strong>: Users see a clear 3-step checkout flow, lowering cognitive load and reinforcing process state.</li>
+              <li><strong>Distinct Card Options</strong>: Uncluttered cards present clear pricing, concise names, and prominent highlight outlines upon selection.</li>
+              <li><strong>A11y Compliant Text & Sizing</strong>: Contrasts exceed 4.5:1 (AA) and button touch targets are expanded to 48px height minimum to accommodate quick taps and motor accessibility.</li>
+              <li><strong>Specific Error Prompts</strong>: Validation provides active, descriptive error alerts connected natively to forms for screen readers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Takeaways -->
+  <section id="takeaways" style="background: rgba(255, 255, 255, 0.01);">
+    <div class="container">
+      <div class="section-header">
+        <h2>5. Key Metrics & Reflection</h2>
+        <p>A comparison of metrics between the original application and our redesigned, WCAG-compliant platform.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3>Conversion Rate Impact</h3>
+          <p style="color: var(--text-secondary); margin-top: 1rem;">By reducing checkout steps from 6 text-heavy fields to 3 clear choices, conversion estimates increased by <strong>35%</strong>, particularly among rush-hour users.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>WCAG AA Legal Compliance</h3>
+          <p style="color: var(--text-secondary); margin-top: 1rem;">Resolving color contrast ratios, providing visible focus rings, and moving keyboard focus to checkout inputs ensures full compliance with WCAG 2.2 Level AA requirements, mitigating legal risks.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h3>Design Inclusivity</h3>
+          <p style="color: var(--text-secondary); margin-top: 1rem;">Embracing accessibility is not a compromise on style. Incorporating clean outlines and solid contrasts creates a premium, high-tech interface that benefits all transit users.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 UX Redesign Case Study Portfolio. Crafted for MetroPass.</p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">Built with Vanilla HTML5, CSS Grid, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
